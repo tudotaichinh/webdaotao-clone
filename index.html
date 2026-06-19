@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Facilitative Trainer – Game Đào Tạo</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#7B1E1E;
+  --red-dark:#5C1515;
+  --red-light:#9B2E2E;
+  --red-faint:#FDF5F5;
+  --gold:#C9A84C;
+  --white:#FFFFFF;
+  --off-white:#F8F6F3;
+  --gray-light:#F0EEEB;
+  --gray:#E5E2DC;
+  --gray-mid:#9E9B96;
+  --text:#1A1A1A;
+  --text-mid:#3D3A36;
+  --text-soft:#6B6865;
+  --nav-w:260px;
+  --header-h:64px;
+}
+
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--off-white);color:var(--text);line-height:1.7}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray);border-radius:3px}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;height:var(--header-h);
+  background:var(--red-dark);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;z-index:200;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.logo-link{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;color:var(--red-dark);
+}
+.logo-name{font-size:16px;font-weight:700;color:var(--white);letter-spacing:.3px}
+.header-search{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:6px 14px;
+  font-size:13px;color:rgba(255,255,255,.7);
+  cursor:pointer;transition:background .2s;
+}
+.header-search:hover{background:rgba(255,255,255,.2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ── LAYOUT ── */
+.layout{display:flex;padding-top:var(--header-h);min-height:100vh}
+
+/* ── SIDEBAR ── */
+nav{
+  width:var(--nav-w);flex-shrink:0;
+  background:var(--white);
+  border-right:1px solid var(--gray);
+  position:fixed;top:var(--header-h);bottom:0;left:0;
+  overflow-y:auto;padding:20px 0 40px;
+  transition:transform .3s;
+}
+.nav-group-label{
+  font-size:10px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--gray-mid);
+  padding:12px 20px 6px;
+}
+nav a{
+  display:block;padding:9px 20px 9px 28px;
+  font-size:13px;color:var(--text-mid);
+  text-decoration:none;
+  border-radius:0 20px 20px 0;
+  margin-right:16px;
+  transition:background .15s,color .15s;
+  line-height:1.4;
+}
+nav a:hover{background:var(--red-faint);color:var(--red)}
+nav a.active{
+  background:var(--red-faint);color:var(--red);
+  font-weight:600;
+  border-left:3px solid var(--red);
+  padding-left:25px;
+}
+.nav-divider{border:none;border-top:1px solid var(--gray);margin:12px 20px}
+
+/* ── MAIN ── */
+main{margin-left:var(--nav-w);flex:1;min-height:calc(100vh - var(--header-h))}
+
+/* ── HERO ── */
+.hero{
+  background:var(--red);
+  padding:72px 64px 80px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    45deg,transparent,transparent 40px,
+    rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 80px
+  );
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:16px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:48px;font-weight:700;color:var(--white);
+  line-height:1.15;margin-bottom:20px;
+  text-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.hero-sub{
+  font-size:17px;color:rgba(255,255,255,.85);
+  max-width:560px;margin:0 auto 32px;
+  line-height:1.7;font-weight:300;
+}
+.hero-line{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:0 auto}
+
+/* ── CONTENT ── */
+.content{padding:56px 64px;max-width:860px}
+
+/* Section heading */
+.sec-head{margin-bottom:32px}
+.sec-head h2{
+  font-size:26px;font-weight:700;color:var(--text);
+  margin-bottom:10px;
+}
+.sec-underline{width:40px;height:3px;background:var(--red);border-radius:2px}
+
+/* Intro box */
+.intro-box{
+  background:var(--white);
+  border:1px solid var(--gray);
+  border-radius:12px;
+  padding:28px 32px;
+  margin-bottom:48px;
+  border-left:4px solid var(--red);
+}
+.intro-box h3{font-size:17px;font-weight:700;color:var(--text);margin-bottom:16px}
+.intro-box p{font-size:14.5px;color:var(--text-mid);line-height:1.8;margin-bottom:12px}
+.intro-box p:last-child{margin-bottom:0}
+.intro-box strong{color:var(--text);font-weight:700}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px}
+.card{
+  background:var(--white);
+  border:1px solid var(--gray);
+  border-radius:12px;
+  padding:24px 20px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  cursor:default;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(123,30,30,.1);border-color:var(--red)}
+.card-icon{font-size:28px;margin-bottom:12px}
+.card h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--text-soft);line-height:1.6}
+
+/* Syllabus accordion */
+.syllabus{margin-bottom:48px}
+.syl-item{
+  border:1px solid var(--gray);
+  border-radius:10px;
+  margin-bottom:10px;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.syl-item.open{border-color:var(--red)}
+.syl-trigger{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;cursor:pointer;
+  background:var(--white);
+  transition:background .15s;
+  user-select:none;
+  border:none;width:100%;text-align:left;
+}
+.syl-trigger:hover{background:var(--red-faint)}
+.syl-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--red-faint);color:var(--red);
+  font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .2s,color .2s;
+}
+.syl-item.open .syl-num{background:var(--red);color:#fff}
+.syl-title{font-size:15px;font-weight:600;color:var(--text);flex:1}
+.syl-chevron{
+  font-size:18px;color:var(--gray-mid);
+  transition:transform .25s;flex-shrink:0;
+}
+.syl-item.open .syl-chevron{transform:rotate(180deg);color:var(--red)}
+.syl-body{
+  display:none;
+  padding:0 20px 20px 68px;
+  background:var(--white);
+  font-size:14px;color:var(--text-mid);line-height:1.75;
+}
+.syl-item.open .syl-body{display:block}
+
+/* CTA */
+.cta-section{
+  background:var(--red);
+  border-radius:16px;
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;margin-bottom:16px;
+}
+.cta-text h3{font-size:22px;font-weight:700;color:#fff;margin-bottom:8px}
+.cta-text p{font-size:14px;color:rgba(255,255,255,.8)}
+.btn-primary{
+  flex-shrink:0;
+  background:var(--gold);color:var(--red-dark);
+  border:none;border-radius:24px;
+  padding:14px 32px;
+  font-size:14px;font-weight:700;
+  font-family:'Be Vietnam Pro',sans-serif;
+  cursor:pointer;text-decoration:none;
+  display:inline-block;
+  transition:background .2s,transform .15s;
+  white-space:nowrap;
+}
+.btn-primary:hover{background:#e0bb60;transform:translateY(-1px)}
+.btn-primary:active{transform:scale(.98)}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.stat-card{
+  background:var(--white);border:1px solid var(--gray);border-radius:12px;
+  padding:20px;text-align:center;
+}
+.stat-num{font-size:32px;font-weight:800;color:var(--red);line-height:1}
+.stat-label{font-size:12px;color:var(--text-soft);margin-top:6px;font-weight:500}
+
+/* Footer */
+footer{
+  margin-left:var(--nav-w);
+  border-top:1px solid var(--gray);
+  padding:20px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-soft);
+  background:var(--white);
+}
+footer a{color:var(--text-soft);text-decoration:none}
+footer a:hover{color:var(--red)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{transform:translateX(-100%);z-index:150}
+  nav.open{transform:translateX(0)}
+  main,footer{margin-left:0}
+  .hero{padding:48px 24px 56px}
+  .hero h1{font-size:32px}
+  .content{padding:36px 24px}
+  .cards-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .cta-section{flex-direction:column;text-align:center;padding:32px 24px}
+  footer{padding:16px 24px;flex-direction:column;gap:8px;text-align:center}
+  .hamburger{display:flex}
+  .header-search{display:none}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-link">
+    <div class="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+    <a class="logo-link" href="#" style="text-decoration:none;display:flex;align-items:center;gap:12px">
+      <div class="logo-icon">G</div>
+      <span class="logo-name">Game Đào Tạo</span>
+    </a>
+  </div>
+  <div class="header-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Tìm kiếm trang này
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="nav-group-label">Chương trình</div>
+  <a href="#">Main</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">RID | Thiết Kế Chương Trình Tinh Gọn</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">LAD | Thiết Kế Hoạt Động Học</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">IS | Chiến Lược Dạy Học</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">LS | Khoa Học Về Cách Một Người Học</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">Shadowing | Journey to Mastery</a>
+  <a href="#" class="active" style="padding-left:36px;font-size:12.5px">Facilitative Trainer</a>
+  <a href="#" style="padding-left:36px;font-size:12.5px">Online Workshop</a>
+  <hr class="nav-divider"/>
+  <a href="#">Blog</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Chương trình đào tạo · Game Đào Tạo</div>
+    <h1>The Facilitative Trainer</h1>
+    <p class="hero-sub">Huấn luyện năng lực "điều phối tiến trình học tập" — chuyển đổi từ người truyền đạt sang người tạo điều kiện học.</p>
+    <div class="hero-line"></div>
+  </section>
+
+  <div class="content">
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Chủ đề học tập</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Ngày thực hành</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Thực hành trực tiếp</div>
+      </div>
+    </div>
+
+    <!-- Giới thiệu -->
+    <div class="sec-head">
+      <h2>Giới thiệu chung</h2>
+      <div class="sec-underline"></div>
+    </div>
+
+    <div class="intro-box">
+      <h3>Facilitative Training là gì?</h3>
+      <p><strong>Đào tạo (Training)</strong> là quá trình truyền đạt kiến thức và hướng dẫn một kỹ năng hoặc nhiệm vụ cụ thể. Người hướng dẫn thiết lập cấu trúc chương trình nhằm hướng tới các mục tiêu đào tạo định sẵn. Họ tổ chức các hoạt động thực hành, cung cấp phản hồi định kỳ, đồng thời tiến hành đo lường và đánh giá năng lực của người học.</p>
+      <p><strong>Điều phối (Facilitation)</strong> là quá trình dẫn dắt thông qua hệ thống câu hỏi, đảm bảo mọi cá nhân trong không gian đều có cơ hội tham gia và được lắng nghe. Kỹ năng điều phối hiệu quả giúp hóa giải xung đột, thiết lập môi trường tin tưởng và tôn trọng lẫn nhau.</p>
+      <p><strong>Facilitative Training</strong> — mà Tuấn &amp; Ngọc gọi tên là năng lực "điều phối tiến trình học tập" — là việc ứng dụng có chủ đích các kỹ thuật điều phối nhằm đạt được các mục tiêu học tập cụ thể thông qua tương tác trong lớp học.</p>
+    </div>
+
+    <!-- 4 Cards -->
+    <div class="sec-head">
+      <h2>Năng lực cốt lõi</h2>
+      <div class="sec-underline"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Kỹ năng Facilitation</h3>
+        <p>Dẫn dắt nhóm, đặt câu hỏi mở và quản lý năng lượng phòng học một cách hiệu quả.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>Thiết kế hoạt động học</h3>
+        <p>Tạo ra các hoạt động học tập tương tác, phù hợp mục tiêu hành vi và đối tượng học viên.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>Xử lý tình huống</h3>
+        <p>Xử lý học viên khó, quản lý thảo luận và điều chỉnh linh hoạt trong khi training.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Đo lường &amp; Phản hồi</h3>
+        <p>Đánh giá chất lượng buổi học, thu thập feedback và liên tục cải tiến theo mô hình SBI.</p>
+      </div>
+    </div>
+
+    <!-- Syllabus -->
+    <div class="sec-head">
+      <h2>Nội dung chương trình</h2>
+      <div class="sec-underline"></div>
+    </div>
+
+    <div class="syllabus">
+
+      <div class="syl-item open">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">1</div>
+          <div class="syl-title">Mindset của Facilitative Trainer</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Hiểu sự khác biệt căn bản giữa vai trò <strong>Teacher</strong> và <strong>Facilitator</strong>. Xây dựng tư duy "người tạo điều kiện" — đặt người học làm trung tâm, không phải nội dung. Vai trò, trách nhiệm và tư duy cốt lõi của một người điều phối tiến trình học tập hiệu quả.
+        </div>
+      </div>
+
+      <div class="syl-item">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">2</div>
+          <div class="syl-title">Kỹ thuật đặt câu hỏi (Questioning Skills)</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Các loại câu hỏi: khai thác, phản chiếu, mở rộng. Cách sử dụng câu hỏi để dẫn dắt tư duy thay vì cung cấp câu trả lời. Thực hành kỹ thuật Socratic questioning trong bối cảnh đào tạo doanh nghiệp.
+        </div>
+      </div>
+
+      <div class="syl-item">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">3</div>
+          <div class="syl-title">Thiết kế hoạt động học (Activity Design)</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Framework LAD — Thiết kế hoạt động học dựa trên mục tiêu hành vi. Lựa chọn format phù hợp: role-play, case study, simulation, game. Nguyên tắc xây dựng trải nghiệm học có độ gắn kết cao.
+        </div>
+      </div>
+
+      <div class="syl-item">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">4</div>
+          <div class="syl-title">Quản lý năng lượng phòng học</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Đọc "nhiệt độ" của nhóm qua ngôn ngữ cơ thể và mức độ tương tác. Các kỹ thuật tăng/giảm năng lượng, xử lý trạng thái im lặng, quá ồn ào hoặc mất tập trung. Duy trì nhịp độ và flow suốt buổi học.
+        </div>
+      </div>
+
+      <div class="syl-item">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">5</div>
+          <div class="syl-title">Debriefing — Tổng kết hoạt động học</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Cách dẫn dắt phần tổng kết sau hoạt động để học viên tự rút ra bài học và kết nối với thực tế công việc. Mô hình ORID (Objective – Reflective – Interpretive – Decisional) trong thực hành debriefing.
+        </div>
+      </div>
+
+      <div class="syl-item">
+        <button class="syl-trigger" onclick="toggleSyl(this)">
+          <div class="syl-num">6</div>
+          <div class="syl-title">Thực hành &amp; Phản hồi (Practice &amp; Feedback)</div>
+          <span class="syl-chevron">▾</span>
+        </button>
+        <div class="syl-body">
+          Học viên thực hành dẫn dắt trực tiếp trước nhóm, nhận feedback theo mô hình <strong>SBI</strong> (Situation – Behavior – Impact). Xây dựng kế hoạch phát triển cá nhân sau chương trình.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <h3>Sẵn sàng bắt đầu hành trình?</h3>
+        <p>Đăng ký để nhận thông tin về lịch khai giảng và tài liệu tham khảo miễn phí.</p>
+      </div>
+      <a href="#" class="btn-primary" onclick="handleRegister(event)">Đăng ký ngay →</a>
+    </div>
+
+  </div><!-- end content -->
+</main>
+</div><!-- end layout -->
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Game Đào Tạo · Powered by Google Sites</span>
+  <div style="display:flex;gap:20px">
+    <a href="#">Báo cáo lạm dụng</a>
+    <a href="#">Chi tiết trang</a>
+    <a href="#">Google Sites</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" style="
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1A1A1A;color:#fff;padding:12px 24px;border-radius:24px;
+  font-size:14px;font-weight:500;z-index:999;opacity:0;
+  transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;
+">✅ Đã ghi nhận đăng ký!</div>
+
+<script>
+function toggleSyl(btn){
+  var item=btn.closest('.syl-item');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.syl-item.open').forEach(function(el){
+    if(el!==item)el.classList.remove('open');
+  });
+  item.classList.toggle('open',!isOpen);
+}
+
+function toggleNav(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function handleRegister(e){
+  e.preventDefault();
+  var t=document.getElementById('toast');
+  t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(function(){
+    t.style.opacity='0';t.style.transform='translateX(-50%) translateY(80px)';
+  },2800);
+}
+
+document.addEventListener('click',function(e){
+  var nav=document.getElementById('sidebar');
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!e.target.closest('.hamburger')){
+    nav.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
